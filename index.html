@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>언젠가 지을 도시를 위한 기록</title>
+<meta name="description" content="좋은 공간이란 무엇인가 — 언젠가 지을 도시를 향한 사색의 기록.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5F5F1;
+    --paper-deep: #ECEBE3;
+    --ink: #1B1B18;
+    --ink-soft: #3D3C37;
+    --ink-mute: #74726A;
+    --ink-faint: #A6A399;
+    --line: #D7D4CA;
+    --line-soft: #E5E2D9;
+    --sea: #244A52;
+    --sea-light: #3A6B74;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 400;
+    line-height: 1.85;
+    letter-spacing: -0.003em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--sea); color: var(--paper); }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 40px; }
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 40px 0 30px;
+  }
+  .masthead-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+  .masthead-author {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- HERO (sky + premise + horizon) ---------- */
+  .hero { padding: 80px 0 0; }
+  .hero-premise {
+    font-family: 'Gowun Batang', serif;
+    font-weight: 700;
+    font-size: 38px;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 44px;
+  }
+  .hero-premise .sea { color: var(--sea); }
+
+  .epigraph {
+    border-left: 2px solid var(--sea);
+    padding-left: 22px;
+    margin-bottom: 70px;
+    max-width: 560px;
+  }
+  .epigraph p {
+    font-family: 'Gowun Batang', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.95;
+    color: var(--ink-soft);
+  }
+  .epigraph cite {
+    display: block;
+    margin-top: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+  }
+
+  /* the signature: horizon line */
+  .horizon {
+    height: 1px;
+    background: var(--line);
+    position: relative;
+    margin: 0 0 12px;
+  }
+  .horizon::before {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 56px; height: 3px;
+    background: var(--sea);
+  }
+  .horizon-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    padding-bottom: 40px;
+  }
+
+  /* ---------- INDEX OF ESSAYS ---------- */
+  .index { padding-bottom: 30px; }
+  .entry {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0 24px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line-soft);
+    transition: padding-left 0.35s ease;
+  }
+  .entry:hover { padding-left: 8px; }
+  .entry:last-child { border-bottom: none; }
+  .entry-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--sea);
+    padding-top: 6px;
+  }
+  .entry-title {
+    font-family: 'Gowun Batang', serif;
+    font-weight: 700;
+    font-size: 23px;
+    line-height: 1.4;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+    transition: color 0.25s ease;
+  }
+  .entry:hover .entry-title { color: var(--sea); }
+  .entry-dek {
+    font-size: 14.5px;
+    color: var(--ink-mute);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .entry-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+
+  /* upcoming / unwritten marker */
+  .entry.forthcoming { opacity: 0.55; }
+  .entry.forthcoming .entry-title { font-weight: 400; color: var(--ink-mute); }
+  .entry.forthcoming .entry-num { color: var(--ink-faint); }
+
+  /* ---------- FOOTER ---------- */
+  .foot {
+    margin-top: 50px;
+    padding: 40px 0 80px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .foot-note {
+    font-family: 'Gowun Batang', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-mute);
+  }
+  .foot-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- motion ---------- */
+  .rise { opacity: 0; transform: translateY(14px); animation: rise 0.9s cubic-bezier(.2,.7,.3,1) forwards; }
+  .rise:nth-child(1) { animation-delay: .05s; }
+  .rise:nth-child(2) { animation-delay: .18s; }
+  .rise:nth-child(3) { animation-delay: .31s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 640px) {
+    .wrap { padding: 0 24px; }
+    .hero { padding-top: 48px; }
+    .hero-premise { font-size: 27px; line-height: 1.55; }
+    .epigraph { margin-bottom: 56px; }
+    .entry { grid-template-columns: 1fr; gap: 6px; }
+    .entry-num { padding-top: 0; }
+    .entry-title { font-size: 20px; }
+    .foot { flex-direction: column; gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <header class="masthead">
+      <div class="masthead-eyebrow">기록 · NOTES</div>
+      <div class="masthead-author">글 ___</div>
+    </header>
+
+    <section class="hero">
+      <h1 class="hero-premise rise">
+        나는 언젠가 사람이 살아갈 하나의 공간을 짓고 싶다.<br>
+        그 전에, 내가 <span class="sea">어떤 바다를 동경하는지</span> 먼저 적어둔다.
+      </h1>
+
+      <div class="epigraph rise">
+        <p>“배를 만들고 싶다면 사람들에게 목재를 가져오게 하고, 일을 지시하고, 도구를 나눠주는 일부터 하지 마라. 대신 그들에게 저 넓고 끝없는 바다를 향한 동경을 심어주어라.”</p>
+        <cite>— 앙투안 드 생텍쥐페리</cite>
+      </div>
+    </section>
+
+    <div class="horizon rise"></div>
+    <div class="horizon-label">기록 · INDEX</div>
+
+    <main class="index">
+
+      <a class="entry" href="essays/no-01.html">
+        <div class="entry-num">No.01</div>
+        <div>
+          <div class="entry-title">좋은 공간이란 무엇인가</div>
+          <p class="entry-dek">설계도를 펼치기 전에, 내가 무엇을 동경하는지 먼저 적는다. 공간은 사람을 만든다.</p>
+          <div class="entry-date">2026</div>
+        </div>
+      </a>
+
+      <div class="entry forthcoming">
+        <div class="entry-num">No.02</div>
+        <div>
+          <div class="entry-title">— 다음 기록을 쓰는 중</div>
+          <p class="entry-dek">동선, 경계, 중심과 가장자리. 동경을 항해 가능한 지도로 옮기는 첫 원칙.</p>
+          <div class="entry-date">예정</div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="foot">
+      <div class="foot-note">이 공간은 계속 지어지는 중입니다.</div>
+      <div class="foot-meta">A CITY YET TO BE BUILT</div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

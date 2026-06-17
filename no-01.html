@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>좋은 공간이란 무엇인가 — 언젠가 지을 도시를 위한 기록</title>
+<meta name="description" content="설계도를 펼치기 전에, 내가 무엇을 동경하는지 먼저 적는다. 공간은 사람을 만든다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5F5F1;
+    --paper-deep: #ECEBE3;
+    --ink: #1B1B18;
+    --ink-soft: #3D3C37;
+    --ink-mute: #74726A;
+    --ink-faint: #A6A399;
+    --line: #D7D4CA;
+    --line-soft: #E5E2D9;
+    --sea: #244A52;
+    --sea-light: #3A6B74;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 400;
+    line-height: 2.0;
+    letter-spacing: -0.003em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--sea); color: var(--paper); }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 40px; }
+
+  /* ---------- TOP NAV ---------- */
+  .topnav { padding: 34px 0; }
+  .back {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--ink-mute);
+    transition: color 0.2s ease;
+  }
+  .back:hover { color: var(--sea); }
+
+  /* ---------- ARTICLE HEAD ---------- */
+  .head { padding: 40px 0 0; }
+  .head-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    color: var(--sea);
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .head-title {
+    font-family: 'Gowun Batang', serif;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .head-dek {
+    font-size: 16px;
+    color: var(--ink-mute);
+    line-height: 1.8;
+    margin-bottom: 18px;
+    font-family: 'Gowun Batang', serif;
+    font-style: italic;
+  }
+  .head-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+
+  .horizon {
+    height: 1px;
+    background: var(--line);
+    position: relative;
+    margin: 44px 0 48px;
+  }
+  .horizon::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 56px; height: 3px;
+    background: var(--sea);
+    transform: translateY(-1px);
+  }
+
+  /* ---------- PROSE ---------- */
+  .prose p {
+    font-size: 17px;
+    color: var(--ink-soft);
+    margin-bottom: 26px;
+    line-height: 2.05;
+  }
+  .prose h2 {
+    font-family: 'Gowun Batang', serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin: 64px 0 24px;
+    line-height: 1.4;
+  }
+  .prose strong { font-weight: 700; color: var(--ink); }
+
+  /* opening epigraph */
+  .article-epigraph {
+    border-left: 2px solid var(--sea);
+    padding: 4px 0 4px 24px;
+    margin: 0 0 56px;
+  }
+  .article-epigraph p {
+    font-family: 'Gowun Batang', serif;
+    font-style: italic;
+    font-size: 16.5px;
+    line-height: 1.95;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  .article-epigraph cite {
+    font-family: 'IBM Plex Mono', monospace;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+  }
+
+  /* inner pull-principle */
+  .principle {
+    margin: 44px 0;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+  .principle p {
+    font-family: 'Gowun Batang', serif;
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.5;
+    color: var(--sea);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  /* ---------- ARTICLE FOOT ---------- */
+  .article-foot {
+    margin-top: 72px;
+    padding: 40px 0 90px;
+    border-top: 1px solid var(--line);
+  }
+  .article-foot-note {
+    font-family: 'Gowun Batang', serif;
+    font-style: italic;
+    font-size: 14.5px;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+  }
+  .article-foot a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--sea);
+    transition: opacity 0.2s ease;
+  }
+  .article-foot a:hover { opacity: 0.6; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 24px; }
+    .head-title { font-size: 29px; }
+    .prose p { font-size: 16.5px; }
+    .prose h2 { font-size: 21px; }
+    .principle p { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <nav class="topnav">
+      <a class="back" href="../index.html">← 목록으로</a>
+    </nav>
+
+    <header class="head">
+      <div class="head-eyebrow">No.01 · 첫 번째 기록</div>
+      <h1 class="head-title">좋은 공간이란 무엇인가</h1>
+      <p class="head-dek">언젠가 지을 도시를 위한 기록 — 첫 번째 글</p>
+      <div class="head-date">2026</div>
+    </header>
+
+    <div class="horizon"></div>
+
+    <article class="prose">
+
+      <div class="article-epigraph">
+        <p>“배를 만들고 싶다면 사람들에게 목재를 가져오게 하고, 일을 지시하고, 도구를 나눠주는 일부터 하지 마라. 대신 그들에게 저 넓고 끝없는 바다를 향한 동경을 심어주어라.”</p>
+        <cite>— 앙투안 드 생텍쥐페리</cite>
+      </div>
+
+      <h2>바다</h2>
+      <p>나는 언젠가 도시를, 정확히는 사람이 살아가는 하나의 단지를 짓고 싶다. 아직 땅도, 자본도, 도면도 완성되지 않았다. 그러나 한 가지는 분명하다. 내가 먼저 가져야 할 것은 목재도 도구도 아니라는 것.</p>
+      <p>먼저 필요한 것은 바다에 대한 동경이다. 어떤 공간에서, 어떤 삶이 가능해지기를 바라는가 — 이 질문에 스스로 답하지 못한 채 벽돌을 쌓기 시작하면, 결국 어디서나 볼 수 있는 또 하나의 건물이 들어설 뿐이다.</p>
+      <p>그래서 이 글은 설계도가 아니다. 청사진을 펼치기 전에, 내가 무엇을 동경하는지를 먼저 적어두려 한다. 이 기록은 완성된 비전이 아니라 비전을 향해 가는 첫 문장이다. 나는 이 글을 시작으로, 생각이 자라는 만큼 천천히, 그러나 멈추지 않고 이어가려 한다.</p>
+
+      <h2>우리가 잃어버린 것</h2>
+      <p>좋은 공간을 그리려면, 지금 우리가 사는 공간의 무엇이 아쉬운지부터 정직하게 들여다봐야 한다.</p>
+      <p>오늘날 우리가 사는 대부분의 공간은 효율의 언어로 지어졌다. 한 평이라도 더 넣고, 한 세대라도 더 채우고, 동선은 짧게, 관리는 단순하게. 이 언어는 틀리지 않았다. 다만 이 언어는 한 가지를 말하지 않는다 — <strong>그 안에서 사람이 어떤 관계를 맺으며 살아가는가.</strong></p>
+      <p>우리는 같은 건물에 살면서 옆집의 이름을 모른다. 엘리베이터에서 마주쳐도 시선을 피한다. 마당이 있던 자리에 주차장이 들어섰고, 평상이 있던 자리에 분리수거장이 들어섰다. 누구의 잘못도 아니다. 공간이 그렇게 설계되었을 뿐이다. <strong>공간이 단절을 기본값으로 삼으면, 사람은 아무리 선한 마음을 가져도 단절된다.</strong></p>
+      <p>여기서 나는 하나의 믿음에 도달했다. 관계의 깊이, 공동체의 온기, 우연한 마주침 — 이런 것들은 개인의 의지나 노력만으로는 좀처럼 지속되지 않는다. 마음먹는다고 매일 이웃에게 인사할 수 있는 사람은 드물다. 그러나 아침마다 자연스럽게 동선이 겹치도록 공간이 설계되어 있다면, 인사는 의지가 아니라 구조가 된다.</p>
+
+      <h2>공간은 사람을 만든다</h2>
+      <p>이것이 내가 좋은 공간을 생각할 때 가장 먼저 붙드는 원칙이다.</p>
+
+      <div class="principle">
+        <p>공간은 사람의 행동을 만든다.</p>
+      </div>
+
+      <p>의식적인 노력으로 지탱하기 어려운 것들을, 공간의 설계가 대신 만들어낼 수 있다. 사람을 바꾸려 하기 전에, 사람이 머무는 자리를 바꾸는 것. 이것은 사람을 통제하려는 시도가 아니라, 사람이 본래 원하던 모습으로 살 수 있도록 자리를 내어주는 일이다.</p>
+      <p>좋은 공간은 명령하지 않는다. 다만 초대한다. “여기서 잠시 멈춰 앉으세요”라고 말하는 벤치, “이 길로 가면 누군가를 만나게 됩니다”라고 속삭이는 동선, “혼자 있고 싶을 땐 이곳으로”라고 허락하는 구석. 좋은 공간에는 이런 문장들이 벽돌과 빛으로 쓰여 있다.</p>
+      <p>그리고 좋은 공간은 한 가지 표정만 갖지 않는다. 사람에게는 몰입하고 싶은 순간과 풀어지고 싶은 순간이 함께 있다. 집중과 이완, 디지털과 아날로그, 혼자와 함께 — 좋은 공간은 이 상반된 욕구를 한 자리 안에 품는다. 하나의 정답을 강요하는 공간이 아니라, 그날의 나에게 맞는 자리를 고를 수 있는 공간. 나는 그런 공간을 동경한다.</p>
+
+      <h2>좋은 공간의 윤곽</h2>
+      <p>아직 구체적인 도면은 없다. 하지만 내가 그리는 좋은 공간의 윤곽은 이미 몇 개의 장면으로 떠오른다.</p>
+      <p>아침에 문을 열고 나오면, 마주치고 싶었던 누군가와 자연스럽게 마주치는 자리가 있다. 억지로 모이게 하지 않아도 사람이 모이는 중심이 있고, 동시에 누구에게도 방해받지 않고 침잠할 수 있는 가장자리가 있다. 기술은 보이지 않는 곳에서 삶을 떠받치되, 사람의 자리를 빼앗지 않는다. 그리고 그 모든 것 위로, 이곳에 사는 사람들이 “내가 이 공간의 일부”라고 느끼게 하는 무언가가 흐른다.</p>
+      <p>좋은 공간이란, 결국 좋은 삶이 일어날 확률을 높이는 자리다. 행복을 약속하는 곳이 아니라, 행복이 일어날 여지를 설계해둔 곳. 나는 그런 자리를 만들고 싶다.</p>
+
+      <h2>그리고, 이것은 시작이다</h2>
+      <p>여기까지가 첫 문장이다.</p>
+      <p>다음 글부터는 이 동경을 조금씩 구체적인 원칙으로 옮겨가려 한다. 좋은 공간을 만드는 설계의 언어들 — 동선, 경계, 중심과 가장자리, 소유와 참여, 기술과 사람의 자리 — 을 하나씩 풀어가며, 추상적인 바다를 점점 항해 가능한 지도로 바꿔갈 생각이다.</p>
+      <p>완성된 그림을 한 번에 보여주는 연재가 아니다. 생각이 자라는 만큼 적고, 막힌 곳은 막혔다고 적고, 틀렸다 싶으면 고쳐 적는 기록이다. 배는 아직 한 조각의 목재도 올리지 않았다. 다만 나는 지금, 바다를 보고 있다.</p>
+
+    </article>
+
+    <footer class="article-foot">
+      <p class="article-foot-note">이 글은 ‘언젠가 지을 도시를 위한 기록’ 연재의 첫 번째 글입니다.</p>
+      <a href="../index.html">← 목록으로 돌아가기</a>
+    </footer>
+
+  </div>
+
+</body>
+</html>
